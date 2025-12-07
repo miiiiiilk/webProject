@@ -1,0 +1,26 @@
+name: library_app
+services:
+  db:
+    image: enmotech/opengauss:latest
+    container_name: og_db
+    privileged: true
+    environment:
+      GS_PASSWORD: "YourPassword123!"
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  web:
+    build: ./library_app
+    container_name: library_web
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: library_db
+      DB_USER: gaussdb
+      DB_PASSWORD: "YourPassword123!"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    restart: unless-stopped
